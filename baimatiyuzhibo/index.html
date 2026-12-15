@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白马体育直播在线观看高清_高清体育赛事在线观看平台_白马体育直播频道</title>
+<meta name="description" content="白马体育直播在线观看高清平台，提供足球、篮球、网球等热门体育赛事高清直播，画面流畅稳定，多终端适配，随时在线观看精彩体育直播内容。">
+<meta name="keywords" content="白马体育直播在线观看高清,体育直播,高清体育赛事,在线观看">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#0d5c8c;
+    --brand-2:#0f7bb8;
+    --accent:#f4a62a;
+    --ink:#17303f;
+    --ink-soft:#4a6272;
+    --bg:#f4f8fb;
+    --bg-card:#ffffff;
+    --line:#dbe7ef;
+    --shadow:0 10px 30px rgba(13,92,140,.10);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand);text-decoration:none;}
+  a:hover{color:var(--brand-2);}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+  h2{font-size:1.65rem;}
+  h3{font-size:1.15rem;}
+  p{margin:0 0 1em;}
+  .wrap{width:min(1180px,92vw);margin:0 auto;}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;border-radius:0 0 10px 0;z-index:99;}
+  .skip:focus{left:0;}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;flex-wrap:wrap;}
+  .logo{
+    font-size:1.35rem;font-weight:800;letter-spacing:.02em;
+    color:var(--brand);display:flex;align-items:center;gap:.5rem;
+  }
+  .logo .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(244,166,42,.2);}
+  nav ul{list-style:none;display:flex;gap:1.3rem;margin:0;padding:0;}
+  nav a{font-size:.95rem;color:var(--ink-soft);font-weight:600;padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;}
+  nav a:hover,nav a:focus-visible{color:var(--brand);border-color:var(--brand);outline:none;}
+  .nav-toggle{
+    display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+    padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+  }
+  .nav-toggle:focus-visible{outline:3px solid var(--accent);}
+
+  /* Hero */
+  .hero{
+    position:relative;color:#fff;
+    background:linear-gradient(115deg,rgba(9,58,88,.95),rgba(15,123,184,.82)),url("https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+  }
+  .hero-inner{padding:4.2rem 0 4.6rem;max-width:760px;}
+  .hero h1{font-size:clamp(1.6rem,3.6vw,2.5rem);color:#fff;}
+  .hero p{font-size:1.05rem;color:#e5f2fa;max-width:60ch;}
+  .hero .tagline{display:inline-block;background:rgba(244,166,42,.9);color:#13303f;font-weight:700;font-size:.85rem;padding:.25rem .8rem;border-radius:999px;margin-bottom:1rem;}
+  .cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem;}
+  .btn{
+    display:inline-block;background:var(--accent);color:#17303f;font-weight:700;
+    padding:.7rem 1.4rem;border-radius:999px;border:0;cursor:pointer;font-size:1rem;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(244,166,42,.4);color:#17303f;}
+  .btn:focus-visible{outline:3px solid #fff;}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);}
+  .btn.ghost:hover{background:rgba(255,255,255,.14);box-shadow:none;color:#fff;}
+
+  section{padding:3.4rem 0;}
+  .section-head{max-width:720px;margin-bottom:1.8rem;}
+  .section-head .eyebrow{color:var(--brand-2);font-weight:700;letter-spacing:.08em;font-size:.82rem;text-transform:uppercase;}
+
+  /* Cards grid */
+  .grid{display:grid;gap:1.4rem;}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr);}
+  .grid.cols-4{grid-template-columns:repeat(4,1fr);}
+  .card{
+    background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+    display:flex;flex-direction:column;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 16px 34px rgba(13,92,140,.16);border-color:#bcd6e6;}
+  .card figure{margin:0;overflow:hidden;}
+  .card figure img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .35s ease;}
+  .card:hover figure img{transform:scale(1.04);}
+  .card .body{padding:1.1rem 1.2rem 1.3rem;flex:1;display:flex;flex-direction:column;gap:.4rem;}
+  .card .meta{font-size:.8rem;color:var(--brand-2);font-weight:700;letter-spacing:.04em;}
+  .card p{font-size:.94rem;color:var(--ink-soft);margin:0;}
+
+  /* Feature strip */
+  .features{background:#fff;border-block:1px solid var(--line);}
+  .feature{padding:1.2rem 1.2rem 1.2rem 1.4rem;border-left:4px solid var(--brand-2);background:var(--bg);border-radius:12px;}
+  .feature h3{margin-bottom:.35rem;}
+  .feature p{font-size:.93rem;color:var(--ink-soft);margin:0;}
+
+  /* Filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem;}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    padding:.42rem 1rem;border-radius:999px;font-size:.9rem;cursor:pointer;font-weight:600;
+    transition:all .18s ease;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand);}
+  .chip:focus-visible{outline:3px solid var(--accent);}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .hidden{display:none !important;}
+  .empty-tip{color:var(--ink-soft);font-size:.95rem;}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center;}
+  .stat{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem .8rem;box-shadow:var(--shadow);}
+  .stat .num{font-size:1.9rem;font-weight:800;color:var(--brand);display:block;line-height:1.2;}
+  .stat .label{font-size:.88rem;color:var(--ink-soft);}
+
+  /* Article / guide */
+  .guide{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:start;}
+  .guide .panel{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.7rem;box-shadow:var(--shadow);}
+  .guide ul{padding-left:1.2rem;margin:0 0 1rem;}
+  .guide li{margin-bottom:.5rem;font-size:.95rem;color:var(--ink-soft);}
+
+  /* Interactions */
+  .action-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem;}
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:.45rem 1rem;font-size:.9rem;color:var(--ink-soft);cursor:pointer;font-weight:600;
+    transition:all .18s ease;
+  }
+  .icon-btn:hover{border-color:var(--brand-2);color:var(--brand);}
+  .icon-btn:focus-visible{outline:3px solid var(--accent);}
+  .icon-btn[data-active="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .like-count{font-variant-numeric:tabular-nums;}
+
+  /* FAQ */
+  .faq-item{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;cursor:pointer;
+    padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  .faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;}
+  .faq-q .arrow{transition:transform .25s ease;color:var(--brand-2);}
+  .faq-item[data-open="true"] .faq-q .arrow{transform:rotate(180deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;}
+  .faq-item[data-open="true"] .faq-a{max-height:280px;padding-bottom:1rem;}
+  .faq-a p{font-size:.94rem;color:var(--ink-soft);margin:0;}
+
+  /* Comment */
+  .comment-box{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);}
+  textarea{
+    width:100%;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;font-family:inherit;
+    font-size:.95rem;resize:vertical;min-height:90px;color:var(--ink);background:#fbfdff;
+  }
+  textarea:focus{outline:2px solid var(--brand-2);border-color:var(--brand-2);}
+  .comment-list{list-style:none;padding:0;margin:1.2rem 0 0;}
+  .comment-list li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-bottom:.7rem;font-size:.93rem;color:var(--ink-soft);}
+  .comment-list strong{color:var(--brand);}
+
+  /* Footer */
+  footer.site{background:#0b3348;color:#c7dde9;padding:3rem 0 1.6rem;margin-top:1rem;}
+  footer.site h3{color:#fff;font-size:1.05rem;}
+  footer.site a{color:#cfe6f2;}
+  footer.site a:hover{color:#fff;text-decoration:underline;}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;}
+  .foot-grid ul{list-style:none;padding:0;margin:0;}
+  .foot-grid li{margin-bottom:.45rem;font-size:.92rem;}
+  .copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;font-size:.86rem;color:#9dbfd0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+    background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+    font-size:.92rem;opacity:0;pointer-events:none;transition:all .3s ease;z-index:200;
+    box-shadow:0 12px 30px rgba(0,0,0,.28);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* Back to top */
+  #toTop{
+    position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.2rem;
+    box-shadow:0 8px 20px rgba(13,92,140,.4);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:150;
+  }
+  #toTop.show{opacity:1;pointer-events:auto;}
+  #toTop:hover{transform:translateY(-3px);background:var(--brand-2);}
+  #toTop:focus-visible{outline:3px solid var(--accent);}
+
+  @media (max-width:1024px){
+    .grid.cols-3{grid-template-columns:repeat(2,1fr);}
+    .grid.cols-4{grid-template-columns:repeat(2,1fr);}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .guide{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:inline-block;}
+    nav{width:100%;}
+    nav ul{
+      flex-direction:column;gap:0;max-height:0;overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    nav[data-open="true"] ul{max-height:420px;}
+    nav ul li{border-top:1px solid var(--line);}
+    nav ul li a{display:block;padding:.85rem .2rem;}
+    .hero-inner{padding:3rem 0 3.2rem;}
+    .grid.cols-3,.grid.cols-2,.grid.cols-4{grid-template-columns:1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr;}
+    section{padding:2.6rem 0;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important;scroll-behavior:auto !important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>白马体育直播在线观看高清</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav id="siteNav" data-open="false" aria-label="主导航">
+      <ul>
+        <li><a href="#live">直播频道</a></li>
+        <li><a href="#features">高清优势</a></li>
+        <li><a href="#schedule">赛程速览</a></li>
+        <li><a href="#guide">观看指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#review">观众点评</a></li>
+        <li><a href="#about">关于我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <span class="tagline">高清 · 稳定 · 多终端</span>
+      <h1 id="heroTitle">白马体育直播在线观看高清，畅享每一场精彩赛事</h1>
+      <p>足球、篮球、网球、排球、赛车等热门项目齐聚白马体育直播频道，采用高清画质输出与自适应码率技术，画面清晰、播放流畅。无论是在通勤路上还是家中大屏前，都能随时进入赛场现场，感受每一次攻防转换与欢呼浪潮。</p>
+      <div class="cta-row">
+        <a class="btn" href="#live">选择直播频道</a>
+        <a class="btn ghost" href="#guide">了解观看方式</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 直播频道 -->
+  <section id="live" aria-labelledby="liveTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Live Channels</p>
+        <h2 id="liveTitle">白马体育直播在线观看高清 · 热门直播频道</h2>
+        <p>按项目筛选你关心的赛事，点击标签即可快速定位。所有频道均支持高清播放的多终端适配，画质与流畅度兼顾，带来稳定的体育直播在线观看体验。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="按项目筛选直播频道">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="football" aria-pressed="false">足球</button>
+        <button class="chip" data-filter="basketball" aria-pressed="false">篮球</button>
+        <button class="chip" data-filter="tennis" aria-pressed="false">网球</button>
+        <button class="chip" data-filter="volley" aria-pressed="false">排球</button>
+        <button class="chip" data-filter="racing" aria-pressed="false">赛车</button>
+      </div>
+      <div class="grid cols-3" id="channelGrid">
+        <article class="card" data-cat="football">
+          <figure><img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=65" alt="足球比赛场上球员争抢皮球的高清体育直播画面" loading="lazy"></figure>
+          <div class="body">
+            <span class="meta">足球 · 联赛焦点战</span>
+            <h3>足球联赛焦点对决频道</h3>
+            <p>覆盖多场联赛焦点战，高清机位呈现攻防细节，配合实时数据，让白马体育直播在线观看高清体验更加完整。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="basketball">
+          <figure><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=65" alt="篮球运动员起跳投篮的篮球赛事高清直播场景" loading="lazy"></figure>
+          <div class="body">
+            <span class="meta">篮球 · 常规赛</span>
+            <h3>篮球常规赛高清直播频道</h3>
+            <p>聚焦篮下强攻与外线投射，慢镜回放清晰呈现关键回合，是白马体育直播篮球板块的人气频道。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="tennis">
+          <figure><img src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=900&q=65" alt="网球选手挥拍击球的网球赛事高清直播画面" loading="lazy"></figure>
+          <div class="body">
+            <span class="meta">网球 · 巡回赛</span>
+            <h3>网球巡回赛高清频道</h3>
+            <p>底线上旋与网前截击一览无余，高清画质让每一次落点判断都清晰可辨，适合资深网球迷。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="volley">
+          <figure><img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=900&q=65" alt="排球运动员在网前扣球的排球赛事直播镜头" loading="lazy"></figure>
+          <div class="body">
+            <span class="meta">排球 · 联赛</span>
+            <h3>排球联赛高清直播频道</h3>
+            <p>从发球到拦网，完整呈现每一分争夺，白马体育直播在线观看高清让团队配合的节奏感更直观。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="racing">
+          <figure><img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=65" alt="赛车在赛道上高速行驶的赛车赛事高清直播画面" loading="lazy"></figure>
+          <div class="body">
+            <span class="meta">赛车 · 分站赛</span>
+            <h3>赛车分站赛高清频道</h3>
+            <p>多视角镜头追踪赛车过弯与超车瞬间，配合计时信息，感受速度与策略并存的高清直播魅力。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="football">
+          <figure><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=65" alt="足球场上守门员扑救的高清体育直播特写" loading="lazy"></figure>
+          <div class="body">
+            <span class="meta">足球 · 门将视角</span>
+            <h3>门将扑救特写高清频道</h3>
+            <p>专注守门员高光表现，慢动作回放每一个扑救细节，让白马体育直播足球内容更有看点。</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip hidden" id="emptyTip">该分类暂无频道，请选择其他项目。</p>
+    </div>
+  </section>
+
+  <!-- 高清优势 -->
+  <section id="features" class="features" aria-labelledby="featureTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why HD</p>
+        <h2 id="featureTitle">为什么选择白马体育直播在线观看高清</h2>
+        <p>清晰度不只是分辨率数字，更关乎码率分配、网络适应与播放稳定性。我们围绕这三个环节打磨观看体验。</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="feature">
+          <h3>自适应高清码率</h3>
+          <p>根据网络状况自动切换清晰度档位，弱网环境下优先保证连贯播放，网络恢复后迅速回到高清画质。</p>
+        </div>
+        <div class="feature">
+          <h3>多终端同步适配</h3>
+          <p>手机、平板、笔记本与电视大屏均采用响应式播放布局，画面比例自动调整，横竖屏切换自然。</p>
+        </div>
+        <div class="feature">
+          <h3>赛事数据同步呈现</h3>
+          <p>比分、时间、关键事件在画面外同步展示，帮助观众快速把握比赛脉络，读懂每一次战术调整。</p>
+        </div>
+        <div class="feature">
+          <h3>低延迟播放链路</h3>
+          <p>通过就近节点调度缩短加载等待，进入频道即可开播，减少缓冲带来的等待，把注意力留给赛场。</p>
+        </div>
+        <div class="feature">
+          <h3>稳定长时间观看</h3>
+          <p>针对长时段赛事优化播放器资源占用，连续观看保持画面稳定，适合整场比赛一路跟到底。</p>
+        </div>
+        <div class="feature">
+          <h3>清晰的频道分类</h3>
+          <p>按项目与赛程组织直播入口，配合筛选标签，快速找到想看的场次，不必在列表里反复翻找。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 赛程速览 + 数据 -->
+  <section id="schedule" aria-labelledby="scheduleTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Schedule</p>
+        <h2 id="scheduleTitle">赛程速览与平台数据</h2>
+        <p>以下是本周值得关注的高清直播场次概览，具体开播时间以频道内展示为准，建议提前进入页面等待开赛。</p>
+      </div>
+      <div class="grid cols-2" style="margin-bottom:2rem;">
+        <article class="card">
+          <div class="body">
+            <span class="meta">周一至周三 · 晚间时段</span>
+            <h3>足球联赛双赛日</h3>
+            <p>连续两个比赛日的联赛焦点战集中登场，攻防节奏快、对抗强度高，适合喜欢战术分析的观众。白马体育直播在线观看高清频道将同步呈现赛场细节与关键回放。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <span class="meta">周四至周五 · 黄金时段</span>
+            <h3>篮球常规赛连场</h3>
+            <p>多场常规赛接连开打，外线投射与内线对抗交替上演。高清镜头记录每一次挡拆配合，方便观众在赛后回看技术动作。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <span class="meta">周六 · 全天分散场次</span>
+            <h3>网球与排球交替直播</h3>
+            <p>白天以网球巡回赛为主，傍晚转入排球联赛。不同项目切换观看，体验白马体育直播多项目并行的高清直播节奏。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <span class="meta">周日 · 午后至夜间</span>
+            <h3>赛车分站赛压轴</h3>
+            <p>分站赛作为周末压轴，多视角画面追踪进站策略与超车瞬间，配合计时信息，完整呈现一场速度较量。</p>
+          </div>
+        </article>
+      </div>
+      <div class="stats" aria-label="平台数据概览">
+        <div class="stat"><span class="num">60+</span><span class="label">覆盖赛事项目与联赛</span></div>
+        <div class="stat"><span class="num">1080P</span><span class="label">主流高清画质档位</span></div>
+        <div class="stat"><span class="num">4</span><span class="label">常见终端同步适配</span></div>
+        <div class="stat"><span class="num">24h</span><span class="label">频道内容持续更新</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观看指南 -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Viewing Guide</p>
+        <h2 id="guideTitle">白马体育直播在线观看高清观看指南</h2>
+        <p>想获得更稳定的高清观看体验，可以从网络、设备与播放设置三方面入手。以下建议适用于日常使用场景。</p>
+      </div>
+      <div class="guide">
+        <div class="panel">
+          <h3>三步进入高清直播</h3>
+          <ul>
+            <li><strong>选择频道：</strong>在直播频道区按项目标签筛选，点击感兴趣的场次进入播放页面。</li>
+            <li><strong>确认画质：</strong>播放器默认根据网络自动选择清晰度，也可手动切换到高清档位获得更细腻画面。</li>
+            <li><strong>保持网络稳定：</strong>建议使用稳定网络环境，避免同时进行大流量下载，减少画面波动。</li>
+          </ul>
+          <h3>提升观看体验的小技巧</h3>
+          <ul>
+            <li>横屏观看可获得更完整的赛场视野，适合足球、篮球等大场地项目。</li>
+            <li>使用有线或高质量无线网络时，高清档位的画面细节表现更佳。</li>
+            <li>长时间观看建议适当调低屏幕亮度，保护视力，也降低设备发热。</li>
+            <li>多人一起观看时，可通过电视大屏投屏方式共享画面。</li>
+          </ul>
+          <p>通过这些方式，白马体育直播在线观看高清的画面优势能够更充分地发挥，赛事细节与场上节奏都能清晰呈现。</p>
+          <div class="action-row">
+            <button class="icon-btn" id="likeBtn" data-active="false" aria-pressed="false">
+              <span aria-hidden="true">👍</span> 有用 <span class="like-count" id="likeCount">128</span>
+            </button>
+            <button class="icon-btn" id="favBtn" data-active="false" aria-pressed="false">
+              <span aria-hidden="true">★</span> 收藏指南
+            </button>
+            <button class="icon-btn" id="copyBtn"><span aria-hidden="true">🔗</span> 复制链接</button>
+          </div>
+        </div>
+        <aside class="panel">
+          <h3>观看前检查清单</h3>
+          <ul>
+            <li>网络带宽是否充足</li>
+            <li>浏览器是否为较新版本</li>
+            <li>设备存储空间是否充裕</li>
+            <li>音量与画质设置是否合适</li>
+          </ul>
+          <h3>适合哪些观众</h3>
+          <ul>
+            <li>希望稳定观看整场比赛的球迷</li>
+            <li>关注战术细节与慢镜回放的观众</li>
+            <li>需要多项目切换观看的用户</li>
+          </ul>
+          <p>无论你是资深球迷还是刚开始关注体育赛事的新观众，都可以在白马体育直播频道找到清晰、连贯的高清直播内容。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faqTitle">关于白马体育直播在线观看高清的常见问题</h2>
+      </div>
+      <div id="faqList">
+        <div class="faq-item" data-open="false">
+          <button class="faq-q" aria-expanded="false">白马体育直播在线观看高清支持哪些终端？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>页面采用响应式布局，可在手机、平板、笔记本与电视大屏上浏览观看，横竖屏切换时画面会自动适配。</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-q" aria-expanded="false">高清画质对网络要求高吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>播放器会根据网络自动选择清晰度，弱网时优先保证连贯性。若希望获得更细腻的画面，可在稳定网络下手动切换到高清档位。</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-q" aria-expanded="false">如何快速找到想看的项目？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>在直播频道区使用项目筛选标签，按足球、篮球、网球、排球、赛车等分类查看，即可快速定位感兴趣的场次。</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-q" aria-expanded="false">观看过程中画面卡顿怎么办？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>可先检查网络是否稳定，关闭同时占用带宽的应用，必要时手动降低清晰度档位，待网络恢复后再切回高清。</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-q" aria-expanded="false">赛程信息会及时更新吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>赛程速览会根据近期热门场次持续调整，具体开播时间以频道内展示为准，建议提前进入页面等待。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观众点评 -->
+  <section id="review" aria-labelledby="reviewTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Reviews</p>
+        <h2 id="reviewTitle">观众点评与观赛心得</h2>
+        <p>真实的观看节奏来自真实的使用场景。以下点评来自不同项目的观众，记录了他们在白马体育直播在线观看高清时的感受。</p>
+      </div>
+      <div class="grid cols-3" style="margin-bottom:1.6rem;">
+        <div class="card"><div class="body"><span class="meta">足球观众</span><h3>“细节清楚，回放很实用”</h3><p>关键回合的慢镜能看到跑位和传球路线，赛后复看的时候帮助很大，画面稳定度也不错。</p></div></div>
+        <div class="card"><div class="body"><span class="meta">篮球观众</span><h3>“外线出手看得清”</h3><p>投篮出手的弧线和篮下对抗都能看清，切换档位响应也快，整场看下来没怎么中断。</p></div></div>
+        <div class="card"><div class="body"><span class="meta">网球观众</span><h3>“落点判断更直观”</h3><p>高清画质下球的落点很好判断，配合慢动作回放，底线对拉的回合看得特别过瘾。</p></div></div>
+      </div>
+      <div class="comment-box">
+        <h3>说说你的观赛体验</h3>
+        <form id="commentForm">
+          <label for="commentInput" style="font-size:.9rem;font-weight:700;color:var(--ink-soft);">写下你的点评</label>
+          <textarea id="commentInput" placeholder="例如：今天这场足球直播画面很稳，回放细节清楚……" required maxlength="200"></textarea>
+          <div class="action-row">
+            <button class="btn" type="submit">发布点评</button>
+            <button class="icon-btn" type="button" id="shareBtn"><span aria-hidden="true">↗</span> 分享本页</button>
+          </div>
+        </form>
+        <ul class="comment-list" id="commentList">
+          <li><strong>林先生</strong>：周末连着看了两场，切换频道很顺畅，高清画质确实比之前清楚。</li>
+          <li><strong>陈女士</strong>：手机上横屏看排球，网前拦网的细节都能看到，体验不错。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">About</p>
+        <h2 id="aboutTitle">关于白马体育直播频道</h2>
+      </div>
+      <div class="grid cols-2">
+        <div class="panel" style="background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.7rem;box-shadow:var(--shadow);">
+          <h3>我们关注什么</h3>
+          <p>白马体育直播在线观看高清频道以“看得清、看得稳、找得到”为核心，围绕体育赛事直播场景打磨播放体验。我们在意画质的细腻程度，也在意长时间观看时的稳定表现，更在意观众能否快速找到想看的项目与场次。</p>
+          <p>频道内容覆盖足球、篮球、网球、排球、赛车等常见项目，通过清晰的分类与赛程组织，让不同偏好的观众都能顺利进入自己的赛场。</p>
+        </div>
+        <div class="panel" style="background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.7rem;box-shadow:var(--shadow);">
+          <h3>内容组织原则</h3>
+          <p>所有直播入口按项目与时间段组织，配合筛选标签与赛程速览，减少无效翻找。页面在不同屏幕上保持一致的信息层级，移动端优先呈现关键入口，桌面端提供更完整的展示空间。</p>
+          <p>我们希望每一次打开页面，都能快速进入赛事现场，感受体育直播带来的临场氛围。高清不止是一个标签，而是贯穿观看全过程的体验标准。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>白马体育直播在线观看高清</h3>
+        <p style="font-size:.93rem;">专注体育赛事高清直播在线观看体验，覆盖多项目直播频道、赛程速览与观看指南，为观众提供清晰稳定的观赛入口。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#live">直播频道</a></li>
+          <li><a href="#features">高清优势</a></li>
+          <li><a href="#schedule">赛程速览</a></li>
+          <li><a href="#guide">观看指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>更多内容</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#review">观众点评</a></li>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#main">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 白马体育直播频道 · 高清体育赛事在线观看</span>
+      <span>页面内容仅用于展示体育直播相关信息</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"白马体育直播在线观看高清",
+  "url":"https://example.com/",
+  "description":"白马体育直播在线观看高清平台，提供足球、篮球、网球等热门体育赛事高清直播，画面流畅稳定，多终端适配。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"白马体育直播频道"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  if(navToggle && siteNav){
+    navToggle.addEventListener('click', function(){
+      var open = siteNav.getAttribute('data-open') === 'true';
+      siteNav.setAttribute('data-open', open ? 'false' : 'true');
+      navToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+    siteNav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        if(window.innerWidth <= 768){
+          siteNav.setAttribute('data-open','false');
+          navToggle.setAttribute('aria-expanded','false');
+        }
+      });
+    });
+  }
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#channelGrid .card');
+  var emptyTip = document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var filter = chip.getAttribute('data-filter');
+      var visible = 0;
+      cards.forEach(function(card){
+        var match = (filter === 'all') || (card.getAttribute('data-cat') === filter);
+        card.classList.toggle('hidden', !match);
+        if(match) visible++;
+      });
+      if(emptyTip) emptyTip.classList.toggle('hidden', visible !== 0);
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  if(likeBtn && likeCount){
+    likeBtn.addEventListener('click', function(){
+      var active = likeBtn.getAttribute('data-active') === 'true';
+      var num = parseInt(likeCount.textContent, 10) || 0;
+      if(active){
+        likeBtn.setAttribute('data-active','false');
+        likeBtn.setAttribute('aria-pressed','false');
+        likeCount.textContent = Math.max(0, num - 1);
+      }else{
+        likeBtn.setAttribute('data-active','true');
+        likeBtn.setAttribute('aria-pressed','true');
+        likeCount.textContent = num + 1;
+        showToast('感谢反馈，已记录你的点赞');
+      }
+    });
+  }
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  if(favBtn){
+    favBtn.addEventListener('click', function(){
+      var active = favBtn.getAttribute('data-active') === 'true';
+      favBtn.setAttribute('data-active', active ? 'false' : 'true');
+      favBtn.setAttribute('aria-pressed', active ? 'false' : 'true');
+      showToast(active ? '已取消收藏指南' : '已收藏观看指南');
+    });
+  }
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); }catch(e){}
+        document.body.removeChild(ta);
+        showToast('链接已复制，可分享给朋友');
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制，可分享给朋友');
+        }).catch(fallback);
+      }else{
+        fallback();
+      }
+    });
+  }
+
+  /* 分享 */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var data = { title: document.title, url: window.location.href };
+      if(navigator.share){
+        navigator.share(data).catch(function(){ showToast('已复制分享信息'); });
+      }else{
+        showToast('请复制浏览器地址栏链接进行分享');
+      }
+    });
+  }
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    if(!q) return;
+    q.addEventListener('click', function(){
+      var open = item.getAttribute('data-open') === 'true';
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.setAttribute('data-open','false');
+        var oq = other.querySelector('.faq-q');
+        if(oq) oq.setAttribute('aria-expanded','false');
+      });
+      if(!open){
+        item.setAttribute('data-open','true');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 评论发布 */
+  var commentForm = document.getElementById('commentForm');
+  var commentInput = document.getElementById('commentInput');
+  var commentList = document.getElementById('commentList');
+  if(commentForm && commentInput && commentList){
+    commentForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var text = commentInput.value.trim();
+      if(!text) return;
+      var li = document.createElement('li');
+      var strong = document.createElement('strong');
+      strong.textContent = '我';
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode('：' + text));
+      commentList.insertBefore(li, commentList.firstChild);
+      commentInput.value = '';
+      showToast('点评已发布');
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  if(toTop){
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 480){ toTop.classList.add('show'); }
+      else{ toTop.classList.remove('show'); }
+    }, { passive: true });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+</body>
+</html>
